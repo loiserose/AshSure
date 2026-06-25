@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - AshSure</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <style>
+        /* ========================================
+           RESET & BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #1A0B2E;
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ========================================
+           COLORS
+        ======================================== */
+        :root {
+            --dark: #1A0B2E;
+            --purple: #8E44AD;
+            --purple-light: #D4A0E8;
+            --gold: #F39C12;
+            --white: #FFFFFF;
+            --gray-light: #C9B0D9;
+            --shadow: rgba(142, 68, 173, 0.3);
+        }
+        
+        /* ========================================
+           BUTTONS
+        ======================================== */
+        .btn-primary {
+            background: var(--purple);
+            color: var(--white);
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(142, 68, 173, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 40px;
+            border: 2px solid var(--purple);
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--purple);
+            transform: translateY(-3px);
+        }
+        
+        /* ========================================
+           NAVIGATION
+        ======================================== */
+        nav {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 11, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: -1px;
+        }
+        
+        .logo span {
+            color: var(--purple-light);
+        }
+        
+        .logo .tagline-small {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            display: block;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links .btn-nav {
+            background: var(--purple);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: var(--white) !important;
+            font-weight: 700;
+        }
+        
+        .nav-links .btn-nav:hover {
+            background: var(--gold);
+            color: var(--dark) !important;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: var(--white);
+            cursor: pointer;
+        }
+        
+        /* ========================================
+           PAGE HEADER
+        ======================================== */
+        .page-header {
+            padding: 140px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+            border-bottom: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .page-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header h1 .gold {
+            color: var(--gold);
+        }
+        
+        .page-header p {
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* ========================================
+           OUR STORY SECTION
+        ======================================== */
+        .section-story {
+            padding: 80px 0;
+            background: #120825;
+        }
+        
+        .section-story .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .section-story .story-text h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .section-story .story-text h2 .gold {
+            color: var(--gold);
+        }
+        
+        .section-story .story-text p {
+            color: var(--gray-light);
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+        
+        .section-story .story-text .highlight-quote {
+            background: rgba(142, 68, 173, 0.15);
+            border-left: 4px solid var(--gold);
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--purple-light);
+            font-size: 18px;
+        }
+        
+        .section-story .story-text .highlight-quote strong {
+            color: var(--gold);
+        }
+        
+        .story-image {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(142, 68, 173, 0.3);
+        }
+        
+        .story-image .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .story-image .image-placeholder i {
+            font-size: 80px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .story-image .image-placeholder p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .story-image .image-label {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(26, 11, 46, 0.8);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--gray-light);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .story-image .image-label i {
+            color: var(--gold);
+            margin-right: 6px;
+        }
+        
+        /* ========================================
+           MISSION & VISION
+        ======================================== */
+        .section-mission {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+        }
+        
+        .section-mission .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .mission-card {
+            background: rgba(26, 11, 46, 0.6);
+            border: 1px solid rgba(142, 68, 173, 0.2);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .mission-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(142, 68, 173, 0.15);
+        }
+        
+        .mission-card .icon {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        .mission-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .mission-card p {
+            color: var(--gray-light);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* ========================================
+           IMPACT STATS
+        ======================================== */
+        .section-impact {
+            padding: 80px 0;
+            background: #120825;
+            text-align: center;
+        }
+        
+        .section-impact h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .section-impact .subtitle {
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .impact-item {
+            padding: 30px 20px;
+            background: rgba(142, 68, 173, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(142, 68, 173, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .impact-item:hover {
+            border-color: var(--gold);
+            transform: scale(1.03);
+        }
+        
+        .impact-item .number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+        
+        .impact-item .number .plus {
+            font-size: 28px;
+        }
+        
+        .impact-item p {
+            color: var(--gray-light);
+            font-size: 14px;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ========================================
+           TEAM SECTION
+        ======================================== */
+        .section-team {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+        }
+        
+        .section-team h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-team .subtitle {
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .team-card {
+            background: rgba(26, 11, 46, 0.6);
+            border: 1px solid rgba(142, 68, 173, 0.2);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .team-card .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--white);
+        }
+        
+        .team-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        
+        .team-card .role {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .team-card p {
+            color: var(--gray-light);
+            font-size: 14px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+        
+        /* ========================================
+           VALUES SECTION
+        ======================================== */
+        .section-values {
+            padding: 80px 0;
+            background: #120825;
+        }
+        
+        .section-values h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-values .subtitle {
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .value-card {
+            padding: 30px;
+            background: rgba(142, 68, 173, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(142, 68, 173, 0.15);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .value-card .icon {
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        
+        .value-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .value-card p {
+            color: var(--gray-light);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* ========================================
+           CTA BANNER
+        ======================================== */
+        .section-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            text-align: center;
+        }
+        
+        .section-cta h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+        
+        .section-cta p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .section-cta .btn-primary {
+            background: var(--dark);
+            box-shadow: 0 8px 30px rgba(26, 11, 46, 0.4);
+        }
+        
+        .section-cta .btn-primary:hover {
+            background: var(--white);
+            color: var(--dark);
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        footer {
+            background: #0A0415;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand .logo {
+            font-size: 32px;
+        }
+        
+        .footer-brand .logo .tagline-small {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            font-family: 'Open Sans', sans-serif;
+            margin-top: 0;
+        }
+        
+        .footer-brand p {
+            color: var(--gray-light);
+            margin-top: 15px;
+            max-width: 300px;
+            font-size: 14px;
+        }
+        
+        .footer-brand .socials {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-brand .socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(142, 68, 173, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--gray-light);
+        }
+        
+        .footer-brand .socials a:hover {
+            background: var(--purple);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: var(--gray-light);
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(142, 68, 173, 0.2);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 14px;
+        }
+        
+        .footer-bottom .gold {
+            color: var(--gold);
+        }
+        
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 992px) {
+            .section-story .story-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                padding: 30px;
+                gap: 20px;
+                border-bottom: 2px solid var(--purple);
+            }
+            
+            .page-header h1 {
+                font-size: 32px;
+            }
+            
+            .section-story .story-text h2 {
+                font-size: 28px;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            
+            .impact-item .number {
+                font-size: 32px;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-brand .socials {
+                justify-content: center;
+            }
+            
+            .footer-brand p {
+                margin: 15px auto 0;
+            }
+            
+            .section-cta h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+    NAVIGATION
+    ======================================== -->
+        <!-- ========================================
+    NAVIGATION
+    ======================================== -->
+    <nav>
+        <div class="logo">
+            ASHSURE
+            <span class="tagline-small">100% ASH. 100% SURE.</span>
+        </div>
+        
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="register.html">Register</a>
+            <a href="faq.html">FAQ</a>
+            <a href="about.html" style="color: var(--gold);">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="register.html" class="btn-nav">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- ========================================
+    PAGE HEADER
+    ======================================== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About <span class="gold">AshSure</span></h1>
+            <p>We're on a mission to turn menstrual waste anxiety into 100% certainty—one pad at a time.</p>
+        </div>
+    </section>
+
+    <!-- ========================================
+    OUR STORY
+    ======================================== -->
+    <section class="section-story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Our <span class="gold">Story</span></h2>
+                    <p>
+                        <strong>AshSure was born from a simple question:</strong> 
+                        <em>"What really happens to my pad after I throw it away?"</em>
+                    </p>
+                    <p>
+                        Like millions of women around the world, our founder asked this question 
+                        every single month. She wrapped her pad in paper, dropped it in the dark, 
+                        and walked away—hoping it wouldn't end up in a landfill, a river, or worse, 
+                        picked through by someone's hands.
+                    </p>
+                    <p>
+                        But <strong>hope isn't a solution</strong>. So she decided to create one.
+                    </p>
+                    
+                    <div class="highlight-quote">
+                        "Every woman deserves to know—with 100% certainty—that her waste is 
+                        handled safely, cleanly, and with dignity. <strong>That's AshSure.</strong>"
+                    </div>
+                    
+                    <p>
+                        Today, AshSure is turning pads into ash and clean energy across Africa. 
+                        We're giving women the peace of mind they've always deserved—and 
+                        protecting our planet at the same time.
+                    </p>
+                </div>
+                
+                <div class="story-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-seedling"></i>
+                        <p>IMAGE: AshSure founder or team photo</p>
+                        <span style="font-size: 12px; opacity: 0.5;">📷 Replace with actual image</span>
+                    </div>
+                    <span class="image-label"><i class="fas fa-image"></i> Our Team</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    MISSION & VISION
+    ======================================== -->
+    <section class="section-mission">
+        <div class="container">
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>
+                        To eliminate menstrual waste anxiety by providing every woman with 
+                        <strong>100% certainty</strong> that her pads are safely converted to 
+                        ash and clean energy—without her ever having to carry them.
+                    </p>
+                </div>
+                
+                <div class="mission-card">
+                    <div class="icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>
+                        A world where <strong>no pad ends up in a landfill, river, or dump</strong>. 
+                        Where every woman disposes with confidence and every community 
+                        benefits from clean energy.
+                    </p>
+                </div>
+                
+                <div class="mission-card">
+                    <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Our Promise</h3>
+                    <p>
+                        <strong>100% ash. 100% sure.</strong> We handle the rest. 
+                        Safe disposal. Cleaner future. Never wonder again.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    IMPACT STATS
+    ======================================== -->
+    <section class="section-impact">
+        <div class="container">
+            <h2>Our <span style="color: var(--gold);">Impact</span></h2>
+            <p class="subtitle">
+                Every pad we convert is a win for women, communities, and the planet.
+            </p>
+            
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="number">500<span class="plus">+</span></div>
+                    <p>Women Registered</p>
+                </div>
+                
+                <div class="impact-item">
+                    <div class="number">2,500<span class="plus">+</span></div>
+                    <p>Pads Converted to Ash</p>
+                </div>
+                
+                <div class="impact-item">
+                    <div class="number">1,200<span class="plus">kg</span></div>
+                    <p>Waste Diverted</p>
+                </div>
+                
+                <div class="impact-item">
+                    <div class="number">100<span class="plus">%</span></div>
+                    <p>Women Satisfied</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; color: var(--gray-light); font-size: 14px;">
+                <i class="fas fa-chart-line" style="color: var(--gold);"></i> 
+                Numbers are growing daily. Join us and be part of the change.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================
+    OUR VALUES
+    ======================================== -->
+    <section class="section-values">
+        <div class="container">
+            <h2>Our <span style="color: var(--gold);">Values</span></h2>
+            <p class="subtitle">
+                The principles that guide everything we do at AshSure.
+            </p>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Certainty</h4>
+                    <p>
+                        Every woman deserves to <strong>know</strong>—not hope—that her waste 
+                        is handled safely. We provide 100% certainty through tracking and 
+                        notifications.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-leaf"></i></div>
+                    <h4>Sustainability</h4>
+                    <p>
+                        We turn waste into <strong>clean energy and harmless ash</strong>. 
+                        Nothing goes to landfill. Nothing pollutes our rivers. 
+                        The planet comes first.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h4>Dignity</h4>
+                    <p>
+                        Every woman deserves to dispose of her pads with <strong>dignity and privacy</strong>. 
+                        No carrying. No awkwardness. No shame. Just simple, safe disposal.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-hand-peace"></i></div>
+                    <h4>Accessibility</h4>
+                    <p>
+                        <strong>Every woman, regardless of income</strong>, deserves peace of mind. 
+                        We offer free trials, sponsorships, and affordable subscriptions 
+                        so no one is left behind.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                    <h4>Innovation</h4>
+                    <p>
+                        We use <strong>cutting-edge pyrolysis technology</strong> to convert 
+                        pads to ash and clean energy—with zero smoke, zero toxic fumes, 
+                        and zero waste.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-heart"></i></div>
+                    <h4>Community</h4>
+                    <p>
+                        We're building a <strong>movement of women</strong> who care about 
+                        their health, their dignity, and their planet. Together, we're 
+                        creating a cleaner future.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    TEAM SECTION
+    ======================================== -->
+    <section class="section-team">
+        <div class="container">
+            <h2>Meet the <span style="color: var(--gold);">Team</span></h2>
+            <p class="subtitle">
+                The passionate people behind AshSure who wake up every day 
+                determined to end menstrual waste anxiety.
+            </p>
+            
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card">
+                    <div class="avatar">F</div>
+                    <h4>Faith Wanjiru</h4>
+                    <div class="role">Founder & CEO</div>
+                    <p>
+                        A women's health advocate who turned her own anxiety about 
+                        menstrual waste into a mission. She believes every woman 
+                        deserves peace of mind.
+                    </p>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <div class="avatar">J</div>
+                    <h4>James Ochieng</h4>
+                    <div class="role">Head of Operations</div>
+                    <p>
+                        An environmental engineer who designed our smokeless 
+                        conversion process. He's on a mission to turn waste into 
+                        clean energy.
+                    </p>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-card">
+                    <div class="avatar">A</div>
+                    <h4>Amara Nwosu</h4>
+                    <div class="role">Community Outreach</div>
+                    <p>
+                        A grassroots organizer who connects AshSure with women 
+                        in schools, markets, and communities. She believes in 
+                        the power of sisterhood.
+                    </p>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="team-card">
+                    <div class="avatar">D</div>
+                    <h4>David Mwangi</h4>
+                    <div class="role">Technology Lead</div>
+                    <p>
+                        The tech genius who built our QR code tracking system 
+                        and user dashboard. He makes sure every woman knows 
+                        exactly where her pad goes.
+                    </p>
+                </div>
+                
+                <!-- Team Member 5 -->
+                <div class="team-card">
+                    <div class="avatar">S</div>
+                    <h4>Sarah Akinyi</h4>
+                    <div class="role">Logistics & Collections</div>
+                    <p>
+                        She leads the team that collects pouches from partner 
+                        locations and ensures every pad makes it to the conversion 
+                        unit safely.
+                    </p>
+                </div>
+                
+                <!-- Team Member 6 -->
+                <div class="team-card">
+                    <div class="avatar">M</div>
+                    <h4>Margaret Atieno</h4>
+                    <div class="role">User Experience</div>
+                    <p>
+                        A menstrual health educator who makes sure every woman 
+                        feels comfortable, confident, and supported throughout 
+                        her AshSure journey.
+                    </p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 30px; color: var(--gray-light); font-size: 14px;">
+                <i class="fas fa-plus-circle" style="color: var(--gold);"></i> 
+                We're growing! Want to join our team? 
+                <a href="contact.html" style="color: var(--gold); text-decoration: underline;">Contact us</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================
+    CTA BANNER
+    ======================================== -->
+    <section class="section-cta">
+        <div class="container">
+            <h2>Ready to <span style="color: var(--dark);">Never Wonder Again?</span></h2>
+            <p>
+                Join thousands of women who already sleep better knowing 
+                exactly where their waste goes.
+            </p>
+            <a href="register.html" class="btn-primary">
+                <i class="fas fa-user-plus"></i> Register for Free
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================
+    FOOTER
+    ======================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        ASHSURE
+                        <span class="tagline-small">100% ASH. 100% SURE.</span>
+                    </div>
+                    <p>
+                        We handle the rest. Safe disposal. Cleaner future. 
+                        Never wonder again.
+                    </p>
+                    <div class="socials">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="how-it-works.html">How It Works</a>
+                    <a href="register.html">Register</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="donate.html">Donate</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 AshSure. All rights reserved. 
+                <span class="gold">#NeverWonderAgain</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+    JAVASCRIPT
+    ======================================== -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Close menu when clicking a link (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // Scroll animation for elements
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe mission cards, impact items, team cards, value cards
+        document.querySelectorAll('.mission-card, .impact-item, .team-card, .value-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

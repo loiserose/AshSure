@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ - AshSure</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <style>
+        /* ========================================
+           RESET & BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #1A0B2E;
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ========================================
+           COLORS
+        ======================================== */
+        :root {
+            --dark: #1A0B2E;
+            --purple: #8E44AD;
+            --purple-light: #D4A0E8;
+            --gold: #F39C12;
+            --white: #FFFFFF;
+            --gray-light: #C9B0D9;
+            --shadow: rgba(142, 68, 173, 0.3);
+        }
+        
+        /* ========================================
+           BUTTONS
+        ======================================== */
+        .btn-primary {
+            background: var(--purple);
+            color: var(--white);
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(142, 68, 173, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 40px;
+            border: 2px solid var(--purple);
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--purple);
+            transform: translateY(-3px);
+        }
+        
+        /* ========================================
+           NAVIGATION
+        ======================================== */
+        nav {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 11, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: -1px;
+        }
+        
+        .logo span {
+            color: var(--purple-light);
+        }
+        
+        .logo .tagline-small {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            display: block;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links .btn-nav {
+            background: var(--purple);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: var(--white) !important;
+            font-weight: 700;
+        }
+        
+        .nav-links .btn-nav:hover {
+            background: var(--gold);
+            color: var(--dark) !important;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: var(--white);
+            cursor: pointer;
+        }
+        
+        /* ========================================
+           PAGE HEADER
+        ======================================== */
+        .page-header {
+            padding: 140px 0 50px;
+            text-align: center;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+            border-bottom: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .page-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header h1 .gold {
+            color: var(--gold);
+        }
+        
+        .page-header p {
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        
+        .page-header .search-box {
+            max-width: 500px;
+            margin: 30px auto 0;
+            position: relative;
+        }
+        
+        .page-header .search-box input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border-radius: 50px;
+            border: 1px solid rgba(142, 68, 173, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            font-size: 16px;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .page-header .search-box input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .page-header .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .page-header .search-box .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-light);
+            font-size: 18px;
+        }
+        
+        /* ========================================
+           FAQ CATEGORIES
+        ======================================== */
+        .section-categories {
+            padding: 30px 0 10px;
+            background: #120825;
+            text-align: center;
+        }
+        
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .category-tab {
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(142, 68, 173, 0.25);
+            background: transparent;
+            color: var(--gray-light);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .category-tab:hover {
+            border-color: var(--gold);
+            color: var(--white);
+        }
+        
+        .category-tab.active {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: var(--white);
+        }
+        
+        /* ========================================
+           FAQ SECTION
+        ======================================== */
+        .section-faq {
+            padding: 50px 0 80px;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+        }
+        
+        .faq-grid {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        
+        .faq-category-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: var(--gold);
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .faq-category-title:first-of-type {
+            margin-top: 0;
+        }
+        
+        .faq-item {
+            background: rgba(26, 11, 46, 0.6);
+            border: 1px solid rgba(142, 68, 173, 0.2);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: rgba(142, 68, 173, 0.4);
+        }
+        
+        .faq-item.active {
+            border-color: var(--gold);
+        }
+        
+        .faq-question {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+            gap: 15px;
+        }
+        
+        .faq-question:hover {
+            background: rgba(142, 68, 173, 0.05);
+        }
+        
+        .faq-question .faq-icon {
+            color: var(--gold);
+            font-size: 20px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .faq-item.active .faq-question .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 25px;
+            color: var(--gray-light);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+            padding: 0 25px 25px;
+        }
+        
+        .faq-answer strong {
+            color: var(--gold);
+        }
+        
+        .faq-answer a {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+        
+        .faq-answer ul {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        
+        .faq-answer ul li {
+            padding: 6px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .faq-answer ul li i {
+            color: var(--gold);
+            margin-top: 4px;
+            font-size: 14px;
+        }
+        
+        /* ========================================
+           STILL HAVE QUESTIONS?
+        ======================================== */
+        .section-still-questions {
+            padding: 60px 0;
+            background: #120825;
+            text-align: center;
+        }
+        
+        .section-still-questions h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .section-still-questions p {
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .section-still-questions .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* ========================================
+           CTA BANNER
+        ======================================== */
+        .section-cta {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            text-align: center;
+        }
+        
+        .section-cta h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .section-cta p {
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        footer {
+            background: #0A0415;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand .logo {
+            font-size: 32px;
+        }
+        
+        .footer-brand .logo .tagline-small {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            font-family: 'Open Sans', sans-serif;
+            margin-top: 0;
+        }
+        
+        .footer-brand p {
+            color: var(--gray-light);
+            margin-top: 15px;
+            max-width: 300px;
+            font-size: 14px;
+        }
+        
+        .footer-brand .socials {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-brand .socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(142, 68, 173, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--gray-light);
+        }
+        
+        .footer-brand .socials a:hover {
+            background: var(--purple);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: var(--gray-light);
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(142, 68, 173, 0.2);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 14px;
+        }
+        
+        .footer-bottom .gold {
+            color: var(--gold);
+        }
+        
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                padding: 30px;
+                gap: 20px;
+                border-bottom: 2px solid var(--purple);
+            }
+            
+            .page-header h1 {
+                font-size: 32px;
+            }
+            
+            .page-header .search-box input {
+                padding: 14px 16px 14px 45px;
+                font-size: 14px;
+            }
+            
+            .category-tabs {
+                gap: 8px;
+            }
+            
+            .category-tab {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            
+            .faq-question {
+                font-size: 14px;
+                padding: 16px 18px;
+            }
+            
+            .faq-answer {
+                font-size: 14px;
+            }
+            
+            .faq-item.active .faq-answer {
+                padding: 0 18px 18px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-brand .socials {
+                justify-content: center;
+            }
+            
+            .footer-brand p {
+                margin: 15px auto 0;
+            }
+            
+            .section-cta h2 {
+                font-size: 24px;
+            }
+            
+            .section-still-questions .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+    NAVIGATION
+    ======================================== -->
+    <nav>
+        <div class="logo">
+            ASHSURE
+            <span class="tagline-small">100% ASH. 100% SURE.</span>
+        </div>
+        
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="register.html">Register</a>
+            <a href="faq.html" style="color: var(--gold);">FAQ</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="register.html" class="btn-nav">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- ========================================
+    PAGE HEADER
+    ======================================== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Frequently Asked <span class="gold">Questions</span></h1>
+            <p>Everything you've ever wondered about AshSure. Find answers to the most common questions below.</p>
+            
+            <div class="search-box">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <input type="text" id="faqSearch" placeholder="Search questions..." onkeyup="searchFAQ()" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    CATEGORY TABS
+    ======================================== -->
+    <section class="section-categories">
+        <div class="container">
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all" onclick="filterCategory('all', this)">All Questions</button>
+                <button class="category-tab" data-category="getting-started" onclick="filterCategory('getting-started', this)">Getting Started</button>
+                <button class="category-tab" data-category="how-it-works" onclick="filterCategory('how-it-works', this)">How It Works</button>
+                <button class="category-tab" data-category="pricing" onclick="filterCategory('pricing', this)">Pricing & Shipping</button>
+                <button class="category-tab" data-category="partners" onclick="filterCategory('partners', this)">Partners</button>
+                <button class="category-tab" data-category="safety" onclick="filterCategory('safety', this)">Safety & Environment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    FAQ SECTION
+    ======================================== -->
+    <section class="section-faq">
+        <div class="container">
+            <div class="faq-grid" id="faqGrid">
+                
+                <!-- ===== CATEGORY: Getting Started ===== -->
+                <h3 class="faq-category-title" data-category="getting-started">🚀 Getting Started</h3>
+                
+                <div class="faq-item" data-category="getting-started">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I get started with AshSure?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Getting started is easy! Just <a href="register.html">register</a> on our website. We'll mail you your first set of pouches for free (just pay shipping). Once you receive them, you can start disposing with 100% certainty. It's that simple!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="getting-started">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do I need to download an app?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No! AshSure works entirely through our <strong>mobile-friendly website</strong>. Simply use your phone's browser to scan QR codes, track your pads, and receive notifications. No app download required.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="getting-started">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is AshSure available in my country?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We currently serve <strong>Kenya, Nigeria, Tanzania, Uganda, and South Africa</strong>. We're expanding to more countries across Africa and beyond. <a href="register.html">Register</a> to see if we're in your area, or sign up to be notified when we arrive!</p>
+                    </div>
+                </div>
+                
+                <!-- ===== CATEGORY: How It Works ===== -->
+                <h3 class="faq-category-title" data-category="how-it-works">🔄 How It Works</h3>
+                
+                <div class="faq-item" data-category="how-it-works">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do I really have to carry my pad anywhere?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Absolutely not!</strong> This is the #1 reason women love AshSure. You simply seal your pad in our pouch and drop it in <strong>any normal bin</strong>—at home, work, school, or the mall. <strong>Zero carrying. Zero awkwardness.</strong></p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="how-it-works">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does the tracking work?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Each pouch has a <strong>unique QR code</strong>. When you drop your sealed pouch in a bin, you scan the QR code with your phone. This logs your pad in our system. When our team collects it and it's converted to ash, you receive a <strong>notification</strong> confirming it's been destroyed. <strong>100% traceable.</strong></p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="how-it-works">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What happens to my pad after I drop it?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>After you drop your sealed pouch in a bin:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> <strong>Our collection team</strong> picks it up from partner locations</li>
+                            <li><i class="fas fa-check-circle"></i> It's transported to our <strong>smokeless conversion unit</strong></li>
+                            <li><i class="fas fa-check-circle"></i> Extreme heat (900°C) with <strong>zero oxygen</strong> turns it to ash</li>
+                            <li><i class="fas fa-check-circle"></i> The heat generates <strong>clean energy</strong></li>
+                            <li><i class="fas fa-check-circle"></i> <strong>You get a notification</strong> confirming it's destroyed</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="how-it-works">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I use AshSure if I use reusable pads or menstrual cups?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Absolutely!</strong> While AshSure was designed for disposable pads, we welcome all women who care about safe disposal. You can still <strong>register and support our mission</strong>, or refer friends who use disposable pads. Every woman deserves to know where her waste goes.</p>
+                    </div>
+                </div>
+                
+                <!-- ===== CATEGORY: Pricing & Shipping ===== -->
+                <h3 class="faq-category-title" data-category="pricing">💰 Pricing & Shipping</h3>
+                
+                <div class="faq-item" data-category="pricing">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How much does AshSure cost?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Your first month is FREE</strong> (just pay shipping for your pouches). After that, our subscription is designed to be <strong>affordable for every woman</strong>:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> <strong>$5/month</strong> for 20 pouches</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>$8/month</strong> for 30 pouches</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>$12/month</strong> for 40+ pouches</li>
+                        </ul>
+                        <p>We also offer <strong>annual plans with discounts</strong> and a <strong>sponsorship program</strong> so no woman is left behind.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="pricing">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I get my pouches delivered?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>When you <a href="register.html">register</a>, we mail you a <strong>monthly supply of pouches</strong> directly to your doorstep. We use reliable courier services to ensure your pouches arrive discreetly and on time. You'll receive a <strong>tracking number</strong> so you know when to expect them.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="pricing">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if I can't afford AshSure?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>We believe every woman deserves peace of mind.</strong> We have a <strong>sponsorship program</strong> where donors and partners cover the cost for women who can't afford it. If you need assistance, please <a href="contact.html">contact us</a> and we'll make sure you're not left behind.</p>
+                    </div>
+                </div>
+                
+                <!-- ===== CATEGORY: Partners ===== -->
+                <h3 class="faq-category-title" data-category="partners">🤝 Partners</h3>
+                
+                <div class="faq-item" data-category="partners">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I become a partner or collection point?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We're always looking for <strong>schools, offices, malls, community centers, and other facilities</strong> to become AshSure collection points. If you manage a facility with restrooms, <a href="contact.html">contact us</a> and we'll set up QR codes and regular collections. <strong>It's completely free</strong>, and your community will thank you!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="partners">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What does a partnership involve?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Partnering with AshSure is simple:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> We provide <strong>QR code stickers</strong> for your bins</li>
+                            <li><i class="fas fa-check-circle"></i> Our team does <strong>regular collections</strong></li>
+                            <li><i class="fas fa-check-circle"></i> You provide <strong>visibility</strong> for your community</li>
+                            <li><i class="fas fa-check-circle"></i> You get <strong>recognition</strong> as a green facility</li>
+                        </ul>
+                        <p>It's a win-win for everyone!</p>
+                    </div>
+                </div>
+                
+                <!-- ===== CATEGORY: Safety & Environment ===== -->
+                <h3 class="faq-category-title" data-category="safety">🌿 Safety & Environment</h3>
+                
+                <div class="faq-item" data-category="safety">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is the incineration process safe? Does it create smoke?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes, it's completely safe.</strong> Our conversion unit uses <strong>pyrolysis</strong>—which means extreme heat with <strong>zero oxygen</strong>. This prevents combustion, so there is <strong>no smoke, no toxic fumes, and no bad smell</strong>. The only outputs are sterile ash and clean energy. It's the cleanest, safest way to destroy menstrual waste.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="safety">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is the pouch really biodegradable?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes!</strong> Our pouches are made from <strong>cornstarch and other plant-based materials</strong>. They break down naturally in the environment. But since we incinerate them in our conversion unit, they actually <strong>help generate clean energy</strong> rather than sitting in a landfill for 500-800 years.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="safety">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is the pouch really odor-locking?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Absolutely!</strong> Our pouches are specially designed with an <strong>odor-locking seal</strong> that traps all smells inside. You can drop your pouch in any bin without worrying about embarrassing odors. <strong>No smell. No leakage. No worries.</strong></p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="safety">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What happens if there's no AshSure collection in my area yet?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We're expanding rapidly! If we're not in your area yet, you can still <a href="register.html">register</a> and we'll notify you as soon as we launch near you. You can also <strong>invite friends and neighbors</strong>—the more people who register, the faster we expand to your area!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="safety">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I know my pad was actually destroyed?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>We notify you!</strong> When you scan the QR code after dropping your pouch, our system tracks it. Once your pad is converted to ash, you receive a <strong>push notification or email</strong> confirming: <em>"Your pad from [Location] was safely destroyed at [Time]."</em> <strong>100% certainty. Never wonder again.</strong></p>
+                    </div>
+                </div>
+                
+                <!-- ===== CATEGORY: Miscellaneous ===== -->
+                <h3 class="faq-category-title" data-category="misc">📌 Other Questions</h3>
+                
+                <div class="faq-item" data-category="misc">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I cancel anytime?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes!</strong> You can cancel your AshSure subscription at any time with <strong>no hidden fees</strong> and no questions asked. We'll send you a confirmation email, and you're all set. We'll miss you, but we understand!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="misc">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is my personal information safe?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Absolutely.</strong> We take your privacy seriously. Your personal information is <strong>encrypted and secure</strong>. We never share your data with third parties without your consent. Read our full <a href="privacy.html">Privacy Policy</a> for more details.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="misc">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How can I support AshSure without registering?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>There are many ways to support AshSure:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> <strong>Share our mission</strong> with friends and family</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Follow us</strong> on social media</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Donate</strong> to our sponsorship program</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Partner</strong> with us as a collection point</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Spread awareness</strong> about menstrual waste</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    STILL HAVE QUESTIONS?
+    ======================================== -->
+    <section class="section-still-questions">
+        <div class="container">
+            <h2>Still Have <span style="color: var(--gold);">Questions?</span></h2>
+            <p>We're here to help. Reach out to us and we'll get back to you within 24 hours.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn-primary">
+                    <i class="fas fa-envelope"></i> Contact Us
+                </a>
+                <a href="register.html" class="btn-secondary">
+                    <i class="fas fa-user-plus"></i> Register Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    CTA BANNER
+    ======================================== -->
+    <section class="section-cta">
+        <div class="container">
+            <h2>💜 Ready to Never Wonder Again?</h2>
+            <p>Join thousands of women who already sleep better knowing exactly where their waste goes.</p>
+            <br />
+            <a href="register.html" class="btn-primary" style="background: var(--dark);">
+                <i class="fas fa-user-plus"></i> Register for Free
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================
+    FOOTER
+    ======================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        ASHSURE
+                        <span class="tagline-small">100% ASH. 100% SURE.</span>
+                    </div>
+                    <p>
+                        We handle the rest. Safe disposal. Cleaner future. 
+                        Never wonder again.
+                    </p>
+                    <div class="socials">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="how-it-works.html">How It Works</a>
+                    <a href="register.html">Register</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="donate.html">Donate</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 AshSure. All rights reserved. 
+                <span class="gold">#NeverWonderAgain</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+    JAVASCRIPT
+    ======================================== -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Close menu when clicking a link (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // ========================================
+        // FAQ TOGGLE
+        // ========================================
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // If it wasn't active, open it
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+        
+        // ========================================
+        // CATEGORY FILTER
+        // ========================================
+        function filterCategory(category, button) {
+            // Update active button
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            button.classList.add('active');
+            
+            // Show/hide FAQ items and category titles
+            const faqItems = document.querySelectorAll('.faq-item');
+            const categoryTitles = document.querySelectorAll('.faq-category-title');
+            
+            faqItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            categoryTitles.forEach(title => {
+                if (category === 'all') {
+                    title.style.display = 'block';
+                } else if (title.dataset.category === category) {
+                    title.style.display = 'block';
+                } else {
+                    title.style.display = 'none';
+                }
+            });
+            
+            // Close all open FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+        
+        // ========================================
+        // SEARCH FAQ
+        // ========================================
+        function searchFAQ() {
+            const input = document.getElementById('faqSearch');
+            const filter = input.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            const categoryTitles = document.querySelectorAll('.faq-category-title');
+            let hasVisible = false;
+            
+            // Reset category filter
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector('[data-category="all"]').classList.add('active');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(filter) || answer.includes(filter) || filter === '') {
+                    item.style.display = 'block';
+                    hasVisible = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Show/hide category titles based on visible items
+            categoryTitles.forEach(title => {
+                const category = title.dataset.category;
+                const hasVisibleInCategory = Array.from(document.querySelectorAll(`.faq-item[data-category="${category}"]`))
+                    .some(item => item.style.display !== 'none');
+                
+                if (hasVisibleInCategory && filter !== '') {
+                    title.style.display = 'block';
+                } else if (filter === '') {
+                    title.style.display = 'block';
+                } else {
+                    title.style.display = 'none';
+                }
+            });
+            
+            // If no results, show a message
+            const noResults = document.getElementById('noResults');
+            if (!hasVisible && filter !== '') {
+                if (!noResults) {
+                    const grid = document.getElementById('faqGrid');
+                    const msg = document.createElement('p');
+                    msg.id = 'noResults';
+                    msg.style.textAlign = 'center';
+                    msg.style.color = 'var(--gray-light)';
+                    msg.style.padding = '40px 0';
+                    msg.innerHTML = '<i class="fas fa-search" style="color: var(--gold); font-size: 32px; display: block; margin-bottom: 15px;"></i>No questions found. Try a different search term or <a href="contact.html" style="color: var(--gold); text-decoration: underline;">contact us</a>.';
+                    grid.appendChild(msg);
+                }
+            } else {
+                const msg = document.getElementById('noResults');
+                if (msg) msg.remove();
+            }
+        }
+        
+        // ========================================
+        // SCROLL ANIMATIONS
+        // ========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.faq-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.4s ease';
+            observer.observe(el);
+        });
+        
+        // ========================================
+        // AUTO-OPEN FIRST FAQ ON LOAD
+        // ========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Open the first FAQ item
+            const firstFaq = document.querySelector('.faq-item');
+            if (firstFaq) {
+                firstFaq.classList.add('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

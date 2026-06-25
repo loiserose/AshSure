@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AshSure - 100% Ash. 100% Sure.</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <style>
+        /* ========================================
+           RESET & BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #1A0B2E;
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ========================================
+           COLORS
+        ======================================== */
+        :root {
+            --dark: #1A0B2E;
+            --purple: #8E44AD;
+            --purple-light: #D4A0E8;
+            --gold: #F39C12;
+            --white: #FFFFFF;
+            --gray-light: #C9B0D9;
+            --shadow: rgba(142, 68, 173, 0.3);
+        }
+        
+        /* ========================================
+           BUTTONS
+        ======================================== */
+        .btn-primary {
+            background: var(--purple);
+            color: var(--white);
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(142, 68, 173, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 40px;
+            border: 2px solid var(--purple);
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--purple);
+            transform: translateY(-3px);
+        }
+        
+        .btn-small {
+            padding: 10px 25px;
+            font-size: 14px;
+        }
+        
+        /* ========================================
+           NAVIGATION
+        ======================================== */
+        nav {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 11, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: -1px;
+        }
+        
+        .logo span {
+            color: var(--purple-light);
+        }
+        
+        .logo .tagline-small {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            display: block;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links .btn-nav {
+            background: var(--purple);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: var(--white) !important;
+            font-weight: 700;
+        }
+        
+        .nav-links .btn-nav:hover {
+            background: var(--gold);
+            color: var(--dark) !important;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: var(--white);
+            cursor: pointer;
+        }
+        
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 50%, #1A0B2E 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(142, 68, 173, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(243, 156, 18, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+        
+        .hero-text h1 .highlight {
+            color: var(--gold);
+            position: relative;
+        }
+        
+        .hero-text h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--purple);
+            border-radius: 2px;
+        }
+        
+        .hero-text .tagline {
+            font-size: 22px;
+            color: var(--purple-light);
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        
+        .hero-text .tagline .gold {
+            color: var(--gold);
+            font-weight: 700;
+        }
+        
+        .hero-text .description {
+            font-size: 16px;
+            color: var(--gray-light);
+            margin-top: 20px;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+        
+        .hero-buttons {
+            margin-top: 35px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-image .glow-circle {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(142, 68, 173, 0.3) 0%, rgba(142, 68, 173, 0.1) 40%, transparent 70%);
+            border-radius: 50%;
+            position: absolute;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .hero-image .hero-icon {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            color: var(--white);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 20px 80px rgba(142, 68, 173, 0.4);
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 40px;
+        }
+        
+        .hero-stats .stat h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            color: var(--gold);
+        }
+        
+        .hero-stats .stat p {
+            font-size: 14px;
+            color: var(--gray-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ========================================
+           THE PROBLEM SECTION
+        ======================================== */
+        .section-problem {
+            padding: 100px 0;
+            background: #120825;
+        }
+        
+        .section-problem h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-problem .subtitle {
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .problem-card {
+            background: rgba(142, 68, 173, 0.1);
+            border: 1px solid rgba(142, 68, 173, 0.2);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(142, 68, 173, 0.2);
+        }
+        
+        .problem-card .icon {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .problem-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .problem-card p {
+            color: var(--gray-light);
+            font-size: 15px;
+        }
+        
+        /* ========================================
+           HOW IT WORKS SECTION
+        ======================================== */
+        .section-how {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+        }
+        
+        .section-how h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-how .subtitle {
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+        
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+        
+        .how-grid::before {
+            content: '→ → →';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: var(--purple);
+            letter-spacing: 20px;
+            opacity: 0.3;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .how-step {
+            background: rgba(26, 11, 46, 0.8);
+            border: 1px solid rgba(142, 68, 173, 0.3);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .how-step:hover {
+            border-color: var(--gold);
+            transform: scale(1.03);
+        }
+        
+        .how-step .step-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: rgba(142, 68, 173, 0.3);
+            position: absolute;
+            top: -10px;
+            right: 20px;
+        }
+        
+        .how-step .icon {
+            font-size: 56px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .how-step h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .how-step p {
+            color: var(--gray-light);
+            font-size: 15px;
+        }
+        
+        .how-step .highlight-text {
+            color: var(--gold);
+            font-weight: 700;
+        }
+        
+        /* ========================================
+           THE ASHSURE PROMISE
+        ======================================== */
+        .section-promise {
+            padding: 80px 0;
+            background: #120825;
+            text-align: center;
+        }
+        
+        .section-promise h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .section-promise .subtitle {
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .promise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .promise-item {
+            padding: 30px;
+            background: rgba(142, 68, 173, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(142, 68, 173, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .promise-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+        
+        .promise-item .icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        .promise-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .promise-item p {
+            color: var(--gray-light);
+            font-size: 14px;
+        }
+        
+        /* ========================================
+           TESTIMONIALS SECTION
+        ======================================== */
+        .section-testimonials {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+            text-align: center;
+        }
+        
+        .section-testimonials h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .section-testimonials .subtitle {
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: rgba(26, 11, 46, 0.8);
+            border: 1px solid rgba(142, 68, 173, 0.2);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-card .stars {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .testimonial-card .quote {
+            font-style: italic;
+            color: var(--gray-light);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .testimonial-card .author .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .testimonial-card .author .name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .testimonial-card .author .location {
+            font-size: 12px;
+            color: var(--gray-light);
+        }
+        
+        /* ========================================
+           CTA BANNER
+        ======================================== */
+        .section-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            text-align: center;
+        }
+        
+        .section-cta h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+        
+        .section-cta p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .section-cta .btn-primary {
+            background: var(--dark);
+            box-shadow: 0 8px 30px rgba(26, 11, 46, 0.4);
+        }
+        
+        .section-cta .btn-primary:hover {
+            background: var(--white);
+            color: var(--dark);
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        footer {
+            background: #0A0415;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand .logo {
+            font-size: 32px;
+        }
+        
+        .footer-brand .logo .tagline-small {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            font-family: 'Open Sans', sans-serif;
+            margin-top: 0;
+        }
+        
+        .footer-brand p {
+            color: var(--gray-light);
+            margin-top: 15px;
+            max-width: 300px;
+            font-size: 14px;
+        }
+        
+        .footer-brand .socials {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-brand .socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(142, 68, 173, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--gray-light);
+        }
+        
+        .footer-brand .socials a:hover {
+            background: var(--purple);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: var(--gray-light);
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(142, 68, 173, 0.2);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 14px;
+        }
+        
+        .footer-bottom .gold {
+            color: var(--gold);
+        }
+        
+        /* ========================================
+           RESPONSIVE DESIGN
+        ======================================== */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text .description {
+                margin: 20px auto 0;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .hero-image .hero-icon {
+                width: 250px;
+                height: 250px;
+                font-size: 80px;
+            }
+            
+            .hero-image .glow-circle {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .problem-grid,
+            .how-grid,
+            .promise-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .how-grid::before {
+                display: none;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                padding: 30px;
+                gap: 20px;
+                border-bottom: 2px solid var(--purple);
+            }
+            
+            .hero-text h1 {
+                font-size: 36px;
+            }
+            
+            .hero-text .tagline {
+                font-size: 18px;
+            }
+            
+            .problem-grid,
+            .how-grid,
+            .promise-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-brand .socials {
+                justify-content: center;
+            }
+            
+            .footer-brand p {
+                margin: 15px auto 0;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .section-cta h2 {
+                font-size: 28px;
+            }
+            
+            .section-problem h2,
+            .section-how h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+    NAVIGATION
+    ======================================== -->
+        <!-- ========================================
+    NAVIGATION
+    ======================================== -->
+    <nav>
+        <div class="logo">
+            ASHSURE
+            <span class="tagline-small">100% ASH. 100% SURE.</span>
+        </div>
+        
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="index.html" style="color: var(--gold);">Home</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="register.html">Register</a>
+            <a href="faq.html">FAQ</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="register.html" class="btn-nav">Get Started</a>
+        </div>
+    </nav>
+    <!-- ========================================
+    HERO SECTION
+    ======================================== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>
+                        Have you ever<br />
+                        <span class="highlight">WONDERED</span><br />
+                        what happens to your pad?
+                    </h1>
+                    
+                    <p class="tagline">
+                        Now you can <span class="gold">KNOW</span> with <span class="gold">100% certainty</span>
+                    </p>
+                    
+                    <p class="description">
+                        You wrap it in paper, drop it in the dark, and walk away... 
+                        hoping it doesn't end up in a landfill, a river, or worse—
+                        picked through by someone's hands.
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <a href="register.html" class="btn-primary">
+                            <i class="fas fa-check-circle"></i> Never Wonder Again
+                        </a>
+                        <a href="how-it-works.html" class="btn-secondary">
+                            How It Works
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <h3>100%</h3>
+                            <p>Converted to Ash</p>
+                        </div>
+                        <div class="stat">
+                            <h3>0%</h3>
+                            <p>Landfill Waste</p>
+                        </div>
+                        <div class="stat">
+                            <h3>✔️</h3>
+                            <p>Peace of Mind</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="glow-circle"></div>
+                    <div class="hero-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    THE PROBLEM SECTION
+    ======================================== -->
+    <section class="section-problem">
+        <div class="container">
+            <h2>The Problem</h2>
+            <p class="subtitle">
+                Every month, millions of pads end up in landfills, rivers, 
+                and open dumpsites. But it doesn't have to be this way.
+            </p>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="icon"><i class="fas fa-trash"></i></div>
+                    <h3>Landfills Overflowing</h3>
+                    <p>A single pad takes 500-800 years to decompose. They sit in landfills for generations, leaking chemicals into the soil.</p>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="icon"><i class="fas fa-water"></i></div>
+                    <h3>Rivers & Oceans Polluted</h3>
+                    <p>Millions of pads are washed into waterways every year, harming marine life and contaminating drinking water sources.</p>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="icon"><i class="fas fa-hand"></i></div>
+                    <h3>Picked Through by Hands</h3>
+                    <p>Waste pickers often sort through open dumpsites, exposing themselves to dangerous pathogens and toxic materials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    HOW IT WORKS SECTION
+    ======================================== -->
+    <section class="section-how">
+        <div class="container">
+            <h2>How <span style="color: var(--gold);">AshSure</span> Works</h2>
+            <p class="subtitle">
+                Three simple steps. Zero carrying. 100% certainty.
+            </p>
+            
+            <div class="how-grid">
+                <div class="how-step">
+                    <span class="step-number">01</span>
+                    <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Change & Seal</h3>
+                    <p>
+                        Change your pad like normal. Place it in our 
+                        <span class="highlight-text">odor-locking, biodegradable pouch</span> 
+                        (we mail these to you).
+                    </p>
+                </div>
+                
+                <div class="how-step">
+                    <span class="step-number">02</span>
+                    <div class="icon"><i class="fas fa-trash-alt"></i></div>
+                    <h3>Drop in ANY Bin</h3>
+                    <p>
+                        <span class="highlight-text">No carrying!</span> Drop the sealed 
+                        pouch in any normal bin—at work, school, or the mall. 
+                        Then scan the QR code.
+                    </p>
+                </div>
+                
+                <div class="how-step">
+                    <span class="step-number">03</span>
+                    <div class="icon"><i class="fas fa-fire"></i></div>
+                    <h3>We Convert to Ash</h3>
+                    <p>
+                        Our team collects it and takes it to a 
+                        <span class="highlight-text">smokeless, high-heat conversion unit</span>. 
+                        Your pad turns to harmless ash and clean energy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    THE ASHSURE PROMISE
+    ======================================== -->
+    <section class="section-promise">
+        <div class="container">
+            <h2>The <span style="color: var(--gold);">AshSure</span> Promise</h2>
+            <p class="subtitle">
+                What we guarantee to every woman who trusts us with her waste.
+            </p>
+            
+            <div class="promise-grid">
+                <div class="promise-item">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>100% Certainty</h4>
+                    <p>You get a notification when your pad is destroyed. No guesswork. No doubt.</p>
+                </div>
+                
+                <div class="promise-item">
+                    <div class="icon"><i class="fas fa-leaf"></i></div>
+                    <h4>Zero Landfill</h4>
+                    <p>Every pad is converted to ash and energy. Nothing goes to the dump.</p>
+                </div>
+                
+                <div class="promise-item">
+                    <div class="icon"><i class="fas fa-hand-peace"></i></div>
+                    <h4>Zero Carrying</h4>
+                    <p>You never have to walk around with a used pad. Drop it and forget it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    TESTIMONIALS SECTION
+    ======================================== -->
+    <section class="section-testimonials">
+        <div class="container">
+            <h2>What Women Are Saying</h2>
+            <p class="subtitle">
+                Real stories from women who stopped wondering and started knowing.
+            </p>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="quote">
+                        "I've always wondered where my pads go. Now I get a notification every time mine is destroyed. I finally sleep better."
+                    </p>
+                    <div class="author">
+                        <div class="avatar">M</div>
+                        <div>
+                            <div class="name">Martha</div>
+                            <div class="location">Nairobi, Kenya</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="quote">
+                        "The pouches are a game changer. No smell, no leakage, and I don't have to carry anything. Just drop and go."
+                    </p>
+                    <div class="author">
+                        <div class="avatar">S</div>
+                        <div>
+                            <div class="name">Sarah</div>
+                            <div class="location">Lagos, Nigeria</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="quote">
+                        "I used to feel guilty every time I threw a pad away. Now I know it's being turned into energy. It feels amazing."
+                    </p>
+                    <div class="author">
+                        <div class="avatar">A</div>
+                        <div>
+                            <div class="name">Amina</div>
+                            <div class="location">Dar es Salaam, Tanzania</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    CTA BANNER
+    ======================================== -->
+    <section class="section-cta">
+        <div class="container">
+            <h2>Ready to <span style="color: var(--dark);">Never Wonder Again?</span></h2>
+            <p>
+                Join thousands of women who already sleep better knowing 
+                exactly where their waste goes.
+            </p>
+            <a href="register.html" class="btn-primary">
+                <i class="fas fa-user-plus"></i> Register for Free
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================
+    FOOTER
+    ======================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        ASHSURE
+                        <span class="tagline-small">100% ASH. 100% SURE.</span>
+                    </div>
+                    <p>
+                        We handle the rest. Safe disposal. Cleaner future. 
+                        Never wonder again.
+                    </p>
+                    <div class="socials">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="how-it-works.html">How It Works</a>
+                    <a href="register.html">Register</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="donate.html">Donate</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 AshSure. All rights reserved. 
+                <span class="gold">#NeverWonderAgain</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+    JAVASCRIPT
+    ======================================== -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Close menu when clicking a link (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add animation on scroll (simple intersection observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards for animation
+        document.querySelectorAll('.problem-card, .how-step, .promise-item, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

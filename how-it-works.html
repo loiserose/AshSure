@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works - AshSure</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <style>
+        /* ========================================
+           RESET & BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #1A0B2E;
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ========================================
+           COLORS
+        ======================================== */
+        :root {
+            --dark: #1A0B2E;
+            --purple: #8E44AD;
+            --purple-light: #D4A0E8;
+            --gold: #F39C12;
+            --white: #FFFFFF;
+            --gray-light: #C9B0D9;
+            --shadow: rgba(142, 68, 173, 0.3);
+        }
+        
+        /* ========================================
+           BUTTONS
+        ======================================== */
+        .btn-primary {
+            background: var(--purple);
+            color: var(--white);
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 30px rgba(142, 68, 173, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 40px;
+            border: 2px solid var(--purple);
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--purple);
+            transform: translateY(-3px);
+        }
+        
+        /* ========================================
+           NAVIGATION
+        ======================================== */
+        nav {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 11, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: -1px;
+        }
+        
+        .logo span {
+            color: var(--purple-light);
+        }
+        
+        .logo .tagline-small {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            display: block;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links .btn-nav {
+            background: var(--purple);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: var(--white) !important;
+            font-weight: 700;
+        }
+        
+        .nav-links .btn-nav:hover {
+            background: var(--gold);
+            color: var(--dark) !important;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: var(--white);
+            cursor: pointer;
+        }
+        
+        /* ========================================
+           PAGE HEADER
+        ======================================== */
+        .page-header {
+            padding: 140px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+            border-bottom: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .page-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header h1 .gold {
+            color: var(--gold);
+        }
+        
+        .page-header p {
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* ========================================
+           STEP DETAIL SECTION
+        ======================================== */
+        .section-step-detail {
+            padding: 80px 0;
+        }
+        
+        .step-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+            padding: 40px;
+            background: rgba(142, 68, 173, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(142, 68, 173, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .step-detail:hover {
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(142, 68, 173, 0.15);
+        }
+        
+        .step-detail.reverse {
+            direction: rtl;
+        }
+        
+        .step-detail.reverse .step-content {
+            direction: ltr;
+        }
+        
+        .step-detail .step-number-badge {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(243, 156, 18, 0.15);
+            padding: 5px 20px;
+            border-radius: 50px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .step-detail .step-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .step-detail .step-content h2 .gold {
+            color: var(--gold);
+        }
+        
+        .step-detail .step-content p {
+            color: var(--gray-light);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .step-detail .step-content .highlight-box {
+            background: rgba(142, 68, 173, 0.15);
+            border-left: 4px solid var(--gold);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .step-detail .step-content .highlight-box strong {
+            color: var(--gold);
+        }
+        
+        .step-detail .step-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+        
+        .step-detail .step-content ul li {
+            padding: 8px 0;
+            color: var(--gray-light);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .step-detail .step-content ul li i {
+            color: var(--gold);
+            font-size: 18px;
+            width: 24px;
+        }
+        
+        /* Image/Video Placeholder */
+        .step-media {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(142, 68, 173, 0.3);
+        }
+        
+        .step-media .play-icon {
+            font-size: 64px;
+            color: var(--white);
+            opacity: 0.9;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .step-media .play-icon:hover {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+        
+        .step-media .media-label {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(26, 11, 46, 0.8);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--gray-light);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .step-media .media-label i {
+            color: var(--gold);
+            margin-right: 6px;
+        }
+        
+        /* Image placeholder with icon */
+        .step-media .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-media .image-placeholder i {
+            font-size: 80px;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+        
+        .step-media .image-placeholder p {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        /* ========================================
+           VIDEO SECTION (Full Width)
+        ======================================== */
+        .section-video {
+            padding: 80px 0;
+            background: #120825;
+            text-align: center;
+        }
+        
+        .section-video h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .section-video .subtitle {
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            position: relative;
+            box-shadow: 0 20px 60px rgba(142, 68, 173, 0.3);
+        }
+        
+        .video-container .video-placeholder {
+            padding: 120px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-container .video-placeholder:hover {
+            transform: scale(1.02);
+        }
+        
+        .video-container .video-placeholder .big-play {
+            font-size: 80px;
+            color: var(--white);
+            display: block;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .video-container .video-placeholder h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .video-container .video-placeholder p {
+            opacity: 0.8;
+            font-size: 16px;
+        }
+        
+        .video-container .video-duration {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(26, 11, 46, 0.8);
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* ========================================
+           FAQ SECTION
+        ======================================== */
+        .section-faq {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1A0B2E 0%, #2D1B4E 100%);
+        }
+        
+        .section-faq h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-faq .subtitle {
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: rgba(26, 11, 46, 0.6);
+            border: 1px solid rgba(142, 68, 173, 0.2);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: rgba(142, 68, 173, 0.4);
+        }
+        
+        .faq-item.active {
+            border-color: var(--gold);
+        }
+        
+        .faq-question {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .faq-question:hover {
+            background: rgba(142, 68, 173, 0.05);
+        }
+        
+        .faq-question .faq-icon {
+            color: var(--gold);
+            font-size: 20px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 15px;
+        }
+        
+        .faq-item.active .faq-question .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 25px;
+            color: var(--gray-light);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 25px 25px;
+        }
+        
+        .faq-answer strong {
+            color: var(--gold);
+        }
+        
+        /* ========================================
+           CTA BANNER
+        ======================================== */
+        .section-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--purple), var(--gold));
+            text-align: center;
+        }
+        
+        .section-cta h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+        
+        .section-cta p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .section-cta .btn-primary {
+            background: var(--dark);
+            box-shadow: 0 8px 30px rgba(26, 11, 46, 0.4);
+        }
+        
+        .section-cta .btn-primary:hover {
+            background: var(--white);
+            color: var(--dark);
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        footer {
+            background: #0A0415;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(142, 68, 173, 0.2);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand .logo {
+            font-size: 32px;
+        }
+        
+        .footer-brand .logo .tagline-small {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            font-family: 'Open Sans', sans-serif;
+            margin-top: 0;
+        }
+        
+        .footer-brand p {
+            color: var(--gray-light);
+            margin-top: 15px;
+            max-width: 300px;
+            font-size: 14px;
+        }
+        
+        .footer-brand .socials {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-brand .socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(142, 68, 173, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--gray-light);
+        }
+        
+        .footer-brand .socials a:hover {
+            background: var(--purple);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: var(--gray-light);
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(142, 68, 173, 0.2);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 14px;
+        }
+        
+        .footer-bottom .gold {
+            color: var(--gold);
+        }
+        
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 992px) {
+            .step-detail {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 30px;
+            }
+            
+            .step-detail.reverse {
+                direction: ltr;
+            }
+            
+            .step-detail.reverse .step-content {
+                direction: ltr;
+            }
+            
+            .step-media {
+                min-height: 200px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                padding: 30px;
+                gap: 20px;
+                border-bottom: 2px solid var(--purple);
+            }
+            
+            .page-header h1 {
+                font-size: 32px;
+            }
+            
+            .step-detail .step-content h2 {
+                font-size: 24px;
+            }
+            
+            .step-media {
+                min-height: 180px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-brand .socials {
+                justify-content: center;
+            }
+            
+            .footer-brand p {
+                margin: 15px auto 0;
+            }
+            
+            .section-cta h2 {
+                font-size: 28px;
+            }
+            
+            .video-container .video-placeholder {
+                padding: 60px 20px;
+            }
+            
+            .video-container .video-placeholder .big-play {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+    NAVIGATION
+    ======================================== -->
+        <!-- ========================================
+    NAVIGATION
+    ======================================== -->
+    <nav>
+        <div class="logo">
+            ASHSURE
+            <span class="tagline-small">100% ASH. 100% SURE.</span>
+        </div>
+        
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="how-it-works.html" style="color: var(--gold);">How It Works</a>
+            <a href="register.html">Register</a>
+            <a href="faq.html">FAQ</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="register.html" class="btn-nav">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- ========================================
+    PAGE HEADER
+    ======================================== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>How <span class="gold">AshSure</span> Works</h1>
+            <p>Three simple steps. Zero carrying. 100% certainty. Here's exactly how we turn your pad into harmless ash and clean energy.</p>
+        </div>
+    </section>
+
+    <!-- ========================================
+    STEP 1 - DETAILED
+    ======================================== -->
+    <section class="section-step-detail">
+        <div class="container">
+            
+            <!-- Step 1 -->
+            <div class="step-detail">
+                <div class="step-content">
+                    <span class="step-number-badge">Step 01</span>
+                    <h2>Change & <span class="gold">Seal</span></h2>
+                    <p>
+                        Change your pad just like you normally would. The only difference? 
+                        Instead of wrapping it in toilet paper or newspaper, you place it 
+                        in our specially designed disposal pouch.
+                    </p>
+                    
+                    <div class="highlight-box">
+                        <strong>✧ What makes our pouches special:</strong>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> <strong>Odor-locking</strong> – No smell escapes</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Biodegradable</strong> – Made from cornstarch</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Leak-proof</strong> – No stains, no mess</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Discreet</strong> – Plain white, nobody knows what's inside</li>
+                        </ul>
+                    </div>
+                    
+                    <p>
+                        <strong>How to get your pouches:</strong> When you register with AshSure, 
+                        we mail you a monthly supply of pouches directly to your doorstep. 
+                        No trips to the store. No extra hassle.
+                    </p>
+                </div>
+                
+                <div class="step-media">
+                    <div class="image-placeholder">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <p>IMAGE: Woman holding an AshSure pouch</p>
+                        <span style="font-size: 12px; opacity: 0.5;">📷 Replace with actual image</span>
+                    </div>
+                    <span class="media-label"><i class="fas fa-image"></i> Step 1 Visual</span>
+                </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="step-detail reverse">
+                <div class="step-content">
+                    <span class="step-number-badge">Step 02</span>
+                    <h2>Drop in <span class="gold">ANY</span> Bin</h2>
+                    <p>
+                        Here's the part that changes everything: <strong>you do NOT carry your pad anywhere.</strong> 
+                        After sealing it in the pouch, simply drop it in <strong>any normal bin</strong>.
+                    </p>
+                    
+                    <div class="highlight-box">
+                        <strong>✧ Where can you drop it?</strong>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Your home trash can</li>
+                            <li><i class="fas fa-check-circle"></i> Office restroom bin</li>
+                            <li><i class="fas fa-check-circle"></i> School or university toilet</li>
+                            <li><i class="fas fa-check-circle"></i> Mall or restaurant restroom</li>
+                            <li><i class="fas fa-check-circle"></i> Any public facility with a bin</li>
+                        </ul>
+                    </div>
+                    
+                    <p>
+                        <strong>Then scan the QR code</strong> on the bin (or on your pouch) 
+                        using your phone. This tells our system: <em>"A pad was dropped here."</em> 
+                        That's how you get your confirmation later.
+                    </p>
+                </div>
+                
+                <div class="step-media">
+                    <div class="image-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                        <p>IMAGE: Woman scanning QR code on bin</p>
+                        <span style="font-size: 12px; opacity: 0.5;">📷 Replace with actual image</span>
+                    </div>
+                    <span class="media-label"><i class="fas fa-image"></i> Step 2 Visual</span>
+                </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="step-detail">
+                <div class="step-content">
+                    <span class="step-number-badge">Step 03</span>
+                    <h2>We Convert to <span class="gold">Ash</span></h2>
+                    <p>
+                        This is where the magic happens. Our trained collection team picks up 
+                        the sealed pouches from partner locations and transports them to our 
+                        <strong>smokeless, high-heat conversion unit</strong>.
+                    </p>
+                    
+                    <div class="highlight-box">
+                        <strong>✧ What happens inside the unit:</strong>
+                        <ul>
+                            <li><i class="fas fa-fire"></i> <strong>Extreme heat</strong> – Up to 900°C</li>
+                            <li><i class="fas fa-wind"></i> <strong>Zero oxygen</strong> – No toxic smoke</li>
+                            <li><i class="fas fa-leaf"></i> <strong>100% conversion</strong> – Pad turns to harmless ash</li>
+                            <li><i class="fas fa-bolt"></i> <strong>Clean energy</strong> – The heat generates electricity</li>
+                        </ul>
+                    </div>
+                    
+                    <p>
+                        <strong>You get a notification:</strong> <em>"Your pad from [Location] was 
+                        safely destroyed at [Time]. 100% ash. 100% sure."</em>
+                    </p>
+                </div>
+                
+                <div class="step-media">
+                    <div class="image-placeholder">
+                        <i class="fas fa-industry"></i>
+                        <p>IMAGE: Clean conversion unit / machine</p>
+                        <span style="font-size: 12px; opacity: 0.5;">📷 Replace with actual image</span>
+                    </div>
+                    <span class="media-label"><i class="fas fa-image"></i> Step 3 Visual</span>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ========================================
+    VIDEO SECTION
+    ======================================== -->
+    <section class="section-video">
+        <div class="container">
+            <h2>Watch How It <span style="color: var(--gold);">Works</span></h2>
+            <p class="subtitle">
+                See the full AshSure process in action—from drop to ash—in under 2 minutes.
+            </p>
+            
+            <div class="video-container">
+                <div class="video-placeholder" onclick="alert('🎬 Video would play here! Replace this with your actual video.')">
+                    <span class="big-play"><i class="fas fa-play-circle"></i></span>
+                    <h3>▶ Watch the AshSure Process</h3>
+                    <p>See how we turn pads into ash and clean energy</p>
+                </div>
+                <span class="video-duration"><i class="far fa-clock"></i> 1:45</span>
+            </div>
+            
+            <p style="margin-top: 20px; color: var(--gray-light); font-size: 14px;">
+                <i class="fas fa-camera" style="color: var(--gold);"></i> 
+                Replace this placeholder with your actual explainer video
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================
+    FAQ SECTION
+    ======================================== -->
+    <section class="section-faq">
+        <div class="container">
+            <h2>Frequently Asked <span style="color: var(--gold);">Questions</span></h2>
+            <p class="subtitle">
+                Everything you've ever wondered about AshSure. If you don't see your question, 
+                <a href="contact.html" style="color: var(--gold); text-decoration: underline;">contact us</a>.
+            </p>
+            
+            <div class="faq-grid">
+                
+                <!-- FAQ 1 -->
+                <div class="faq-item active">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do I really have to carry my pad anywhere?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Absolutely not!</strong> This is the #1 reason women love AshSure. 
+                        You simply seal your pad in our pouch and drop it in <strong>any normal bin</strong>— 
+                        at home, work, school, or the mall. <strong>Zero carrying. Zero awkwardness.</strong></p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is the incineration process safe? Does it create smoke?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes, it's completely safe.</strong> Our conversion unit uses 
+                        <strong>pyrolysis</strong>—which means extreme heat with <strong>zero oxygen</strong>. 
+                        This prevents combustion, so there is <strong>no smoke, no toxic fumes, and no bad smell</strong>. 
+                        The only outputs are sterile ash and clean energy.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I get the pouches?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>When you <a href="register.html" style="color: var(--gold); text-decoration: underline;">register</a> with AshSure, 
+                        we mail you a <strong>monthly supply of pouches</strong> directly to your doorstep. 
+                        It's completely free to start—you only pay a small fee for shipping and the pouches 
+                        after your first trial pack.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I know my pad was actually destroyed?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>We notify you!</strong> When you scan the QR code after dropping your pouch, 
+                        our system tracks it. Once your pad is converted to ash, you receive a 
+                        <strong>push notification or email</strong> confirming: 
+                        <em>"Your pad from [Location] was safely destroyed at [Time]."</em> 
+                        <strong>100% certainty.</strong></p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if there's no AshSure collection in my area yet?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We're expanding rapidly! If we're not in your area yet, you can still 
+                        <a href="register.html" style="color: var(--gold); text-decoration: underline;">register</a> 
+                        and we'll notify you as soon as we launch near you. You can also 
+                        <strong>invite friends and neighbors</strong>—the more people who register, 
+                        the faster we expand to your area!</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How much does AshSure cost?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Your first month is FREE</strong> (just pay shipping for your pouches). 
+                        After that, our subscription is designed to be <strong>affordable for every woman</strong>. 
+                        We offer tiered pricing based on how many pads you use per month, with discounts for 
+                        annual plans. We also have a <strong>sponsorship program</strong> so no woman is left behind.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 7 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is the pouch really biodegradable?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes!</strong> Our pouches are made from <strong>cornstarch and other plant-based materials</strong>. 
+                        They break down naturally in the environment. But since we incinerate them in 
+                        our conversion unit, they actually <strong>help generate clean energy</strong> 
+                        rather than sitting in a landfill.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 8 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I use AshSure if I use reusable pads or menstrual cups?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Absolutely!</strong> While AshSure was designed for disposable pads, 
+                        we welcome all women who care about safe disposal. If you use reusable products, 
+                        you can still <strong>register and support our mission</strong>, or refer friends 
+                        who use disposable pads. Every woman deserves to know where her waste goes.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 9 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is this available in my country?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We are currently launching in <strong>Kenya, Nigeria, Tanzania, Uganda, 
+                        and South Africa</strong>, with plans to expand across Africa and beyond. 
+                        <a href="register.html" style="color: var(--gold); text-decoration: underline;">Register</a> 
+                        to see if we're in your area yet, or sign up to be notified when we arrive!</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 10 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I become a partner or collection point?</span>
+                        <span class="faq-icon"><i class="fas fa-plus-circle"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We're always looking for <strong>schools, offices, malls, and community centers</strong> 
+                        to become AshSure collection points. If you manage a facility with restrooms, 
+                        <a href="contact.html" style="color: var(--gold); text-decoration: underline;">contact us</a> 
+                        and we'll set up QR codes and regular collections. It's free, and your community will thank you!</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+    CTA BANNER
+    ======================================== -->
+    <section class="section-cta">
+        <div class="container">
+            <h2>Ready to <span style="color: var(--dark);">Never Wonder Again?</span></h2>
+            <p>
+                Join thousands of women who already sleep better knowing 
+                exactly where their waste goes.
+            </p>
+            <a href="register.html" class="btn-primary">
+                <i class="fas fa-user-plus"></i> Register for Free
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================
+    FOOTER
+    ======================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        ASHSURE
+                        <span class="tagline-small">100% ASH. 100% SURE.</span>
+                    </div>
+                    <p>
+                        We handle the rest. Safe disposal. Cleaner future. 
+                        Never wonder again.
+                    </p>
+                    <div class="socials">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="how-it-works.html">How It Works</a>
+                    <a href="register.html">Register</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="donate.html">Donate</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 AshSure. All rights reserved. 
+                <span class="gold">#NeverWonderAgain</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+    JAVASCRIPT
+    ======================================== -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Close menu when clicking a link (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // If it wasn't active, open it
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+        
+        // Auto-open first FAQ on load (optional - remove if you want all closed)
+        // document.querySelector('.faq-item').classList.add('active');
+        
+        // Scroll animation for step details
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.step-detail').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 0.7s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
